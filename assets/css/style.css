@@ -1,0 +1,517 @@
+/* Root Variables (Theme Setup) */
+
+:root{
+  --ink:#13211f;          /* Main dark text color (deep green tone) */
+  --ink-soft:#1d322f;    /* Softer version of ink for secondary text */
+  --paper:#f6f2e9;       /* Main background (light cream) */
+  --paper-deep:#ece5d6;  /* Slightly darker background for sections */
+  --gold:#b88a44;        /* Primary accent color (muted gold) */
+  --gold-bright:#d8aa57; /* Brighter gold for highlights */
+  --rule:rgba(19,33,31,.14); /* Light border color */
+  --rule-light:rgba(246,242,233,.18); /* Light border on dark backgrounds */
+  --maxw:1200px;         /* Maximum container width */
+
+  /* Bootstrap overrides (custom theme applied globally) */
+  --bs-body-bg:var(--paper);         /* Page background */
+  --bs-body-color:var(--ink);        /* Default text color */
+  --bs-body-font-family:'Inter',system-ui,sans-serif;
+  --bs-body-font-size:17px;
+  --bs-body-line-height:1.6;
+  --bs-link-color:var(--ink);        /* Default link color */
+  --bs-link-hover-color:var(--gold); /* Hover link color */
+  --bs-border-color:var(--rule);
+  --bs-border-radius:10px;
+  --bs-primary:var(--ink);
+  --bs-secondary:var(--gold);
+}
+
+/* Reset + Base Styles */
+
+*{box-sizing:border-box;margin:0;padding:0} /* Reset spacing + consistent sizing */
+html{scroll-behavior:smooth} /* Smooth scrolling */
+
+body{
+  background:var(--paper);  /* Apply background */
+  color:var(--ink);         /* Default text color */
+  font-family:'Inter';      /* Main font */
+  font-size:17px;
+  line-height:1.6;
+}
+
+/* Typography & Layout Helpers */
+
+h1,h2,h3,h4{
+  font-family:'Fraunces',serif; /* Heading font */
+  font-weight:400;
+}
+
+.wrap{
+  max-width:var(--maxw); /* Centered container */
+  margin:0 auto;
+  padding:0 32px;
+}
+
+.eyebrow{
+  font-size:12px;
+  text-transform:uppercase;
+  color:var(--gold); /* Small heading label */
+}
+
+/* Navbar */
+
+header {
+    background-color: #F5F0E8; /* Cream header */
+    position: sticky;          /* Sticks on scroll */
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-brand img {
+    height: 60px; /* Control logo size */
+}
+
+/* Navigation Links */
+
+/* ============================================
+   "The Clubs" dropdown — styled to match the
+   site's dark/gold palette instead of Bootstrap's
+   default white box.
+   Add this to assets/css/style.css
+   ============================================ */
+
+/* Safety net: if any ancestor (body, header, a page wrapper, etc.)
+   has overflow:hidden or overflow-x:hidden — often added elsewhere
+   in a template to stop horizontal scrollbars from reveal
+   animations — it will silently clip this dropdown at that
+   ancestor's edge. These rules make sure the usual suspects don't. */
+html, body, header, .navbar, .navbar-collapse, .navbar-nav {
+  overflow: visible !important;
+}
+
+.navbar .dropdown-menu {
+  background-color: #13211f; /* matches --ink, hard-coded so a page's own :root override can't affect the navbar */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  margin-top: 0.75rem;
+  min-width: 260px;
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.5);
+  z-index: 1050; /* sits above section content like the hero */
+
+  /* subtle fade + drop entrance instead of an instant snap */
+  opacity: 0;
+  transform: translateY(-8px);
+  visibility: hidden;
+  display: block;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.navbar .dropdown-menu.show {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.navbar .dropdown-item {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.92rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.35rem;
+  transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+}
+
+.navbar .dropdown-item:hover,
+.navbar .dropdown-item:focus {
+  background-color: rgba(184, 138, 68, 0.15); /* gold at low opacity, hard-coded */
+  color: #b88a44; /* matches --gold, hard-coded for the same reason as above */
+  padding-left: 1.1rem;
+}
+
+/* Small gold rule between items instead of Bootstrap's grey divider look */
+.navbar .dropdown-item + .dropdown-item {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin-top: 2px;
+}
+
+/* Rotate the caret when the dropdown is open */
+.navbar .dropdown-toggle::after {
+  transition: transform 0.2s ease;
+  vertical-align: 2px;
+}
+
+.navbar .dropdown-toggle[aria-expanded="true"]::after {
+  transform: rotate(180deg);
+}
+
+/* On mobile, the menu is inline in the collapsed navbar —
+   give it a slightly different treatment so it doesn't float
+   awkwardly over the page */
+@media (max-width: 991.98px) {
+  .navbar .dropdown-menu {
+    background-color: rgba(255, 255, 255, 0.04);
+    box-shadow: none;
+    margin-top: 0.25rem;
+    margin-left: 1rem;
+    min-width: 0;
+  }
+}
+.navbar-nav .nav-link {
+    color: #b88a44;  /* Gold color */
+    transition: color 0.2s;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #8b1a1a; /* Red hover effect */
+}
+
+
+/* Buttons */
+
+.btn-primary {
+    background-color: #1a2e2e; /* Dark button */
+    border-radius: 999px;      /* Pill shape */
+}
+
+.btn-primary:hover {
+    background-color: #0d1a1a; /* Darker on hover */
+}
+
+/* Hero Section */
+
+.hero{
+  position:relative;
+  padding:104px 0;
+}
+
+/* Background gradient effects */
+.hero::before{
+  content:"";
+  position:absolute;
+  background: radial-gradient(circle, rgba(0,0,0,0.4), transparent);
+}
+
+/* Main heading */
+.hero h1{
+  font-size:clamp(44px,6vw,82px); /* Responsive font size */
+}
+
+.hero h1 em{
+  color:var(--gold); /* Highlighted text */
+}
+
+/* Background gradient effects */
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0; /* optional: makes it cover full parent */
+  background: radial-gradient(circle, rgba(0,0,0,0.4), transparent);
+}
+
+/* Main heading */
+.hero h1{
+  font-size:clamp(44px,6vw,82px); /* Responsive font size */
+}
+
+.hero h1 em{
+  color:var(--gold); /* Highlighted text */
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #6c757d;
+  letter-spacing: 0.5px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #b88a44;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+
+/* Hero Card */
+
+.hero-card {
+   background: #13211f;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  min-height: 400px; /* grows if content increases */
+}
+
+.seal {
+  width: 50px;
+  height: 50px;
+  background: #b88a44;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.hero-card .chip{font-size:11.5px;font-family:'JetBrains Mono',monospace;letter-spacing:.04em;border:1px solid var(--rule-light);padding:5px 11px;border-radius:100px;color:rgba(246,242,233,.85)}
+
+/* Utility Classes */
+
+.text-gold {
+    color: var(--gold) !important;
+}
+
+.custom-bg{
+    background-color: #13211f; /* Dark background */
+}
+
+.custom-bg-light{
+    background-color: #f6f2e9; /* Light background */
+}
+
+/* Club Cards (Hover Effects) */
+
+.club-card {
+  transition: background 0.3s ease;
+}
+
+.club-card:hover {
+  background: var(--club-bg-hover); /* Change background on hover */
+}
+
+/* Change text color on hover */
+.club-card:hover h3,
+.club-card:hover p {
+  color: #ffffff !important;
+}
+
+/* Strip Animation (Scrolling Text) */
+
+.strip{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--paper-deep)}
+.strip-inner{display:flex;gap:54px;padding:20px 0;overflow:hidden;white-space:nowrap;align-items:center;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.strip-track{display:inline-flex;gap:54px;animation:scroll 32s linear infinite}
+.strip span{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:var(--ink-soft);display:inline-flex;gap:54px;align-items:center}
+.strip .sep{color:var(--gold);font-style:normal}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* Sections (Reusable Layout) */
+
+section.block{
+  padding:104px 0; /* Vertical spacing */
+}
+
+.sec-head{
+  display:flex;
+  justify-content:space-between;
+}
+
+/* About Section*/
+
+/* ABOUT */
+/* =========================
+   ABOUT SECTION BACKGROUND
+========================= */
+.custom-bg{
+  background: linear-gradient(135deg, #13211f, #0f1a18);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Optional subtle overlay pattern */
+.custom-bg::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(184,138,68,0.12), transparent 60%),
+              radial-gradient(circle at bottom right, rgba(184,138,68,0.08), transparent 55%);
+  pointer-events: none;
+}
+
+/* Ensure content stays above overlay */
+.custom-bg .container{
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================
+   TEXT STYLES
+========================= */
+.custom-purpose{
+  color: #b88a44; /* gold accent */
+  letter-spacing: 1px;
+}
+
+#about h2{
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.3;
+}
+
+#about p{
+  font-size: 1rem;
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+/* =========================
+   STAT CARDS
+========================= */
+#about .card{
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.95);
+  transition: all 0.3s ease;
+}
+
+#about .card:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+/* Number styling */
+#about .fs-2{
+  font-size: 2rem !important;
+  font-weight: 700;
+}
+
+/* Label text */
+#about .text-secondary{
+  color: #6c757d !important;
+  font-size: 0.85rem;
+}
+
+/* =========================
+   RESPONSIVE FIXES
+========================= */
+@media (max-width: 768px){
+  #about{
+    text-align: center;
+  }
+
+  #about .row.g-5{
+    gap: 2rem !important;
+  }
+}
+
+/* Forms */
+
+.field input,
+.field textarea{
+  border:1px solid var(--rule);
+  border-radius:10px;
+}
+
+.field input:focus{
+  border-color:var(--gold); /* Highlight on focus */
+}
+
+/* Footer */
+
+footer.site{
+  background:var(--ink); /* Dark footer */
+}
+
+.socials a:hover{
+  background:var(--gold); /* Hover highlight */
+}
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: rgba(255,255,255,0.75);
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: #b88a44; /* gold accent */
+  padding-left: 5px;
+}
+
+.site h5 {
+  font-weight: 600;
+}
+
+/* Bootstrap Customization Layer */
+
+.container{
+  max-width:var(--maxw); /* Override Bootstrap width */
+}
+
+.btn{
+  border:0;
+  box-shadow:none; /* Remove default Bootstrap styles */
+}
+
+.form-control{
+  background:var(--paper); /* Match theme */
+}
+
+/* Animations & Responsive */
+
+.reveal{
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s ease forwards;
+}
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal.in{
+  opacity:1;
+  transform:none; /* Animate in */
+}
+
+/* Mobile adjustments */
+@media(max-width:768px){
+  .logo{height:40px}
+}
+
+/* MOMENTS */
+
+.testimonial-card {
+  border-radius: 16px;
+  background-color: #ffffff;
+}
+
+.testimonial-card-top {
+  background-color: #14261f;
+  height: 200px;
+}
+
+.testimonial-quote {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 3rem;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.testimonial-card-bottom {
+  background-color: #f4f0e6;
+  padding: 1.75rem;
+}
+
+.badge-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c8952f;
+}
+
+.testimonial-card-bottom .card-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #1a1a1a;
+}
+
+
+
+
